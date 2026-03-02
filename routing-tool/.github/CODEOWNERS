@@ -1,0 +1,6 @@
+# Replace owners with your org team/user before enforcing CODEOWNERS gates.
+* @wallymo
+
+# Optional scoped ownership examples:
+# /docs/ @your-org/docs-team
+# /src/ @your-org/frontend-team

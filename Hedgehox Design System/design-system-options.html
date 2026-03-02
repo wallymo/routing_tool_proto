@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hedgehox Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================ */
+/*  HEDGEHOX DESIGN SYSTEM — DESIGN TOKENS      */
+/* ============================================ */
+
+:root {
+  /* --- Spacing Scale --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+
+  /* --- Radii --- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 100px;
+
+  /* --- Shadows (dark mode) --- */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 0 2px rgba(90,157,140,0.15);
+
+  /* --- Typography --- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+
+  /* --- Transitions --- */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 0.15s;
+  --duration-normal: 0.2s;
+  --duration-slow: 0.3s;
+}
+
+/* ============================================ */
+/*  DARK THEME (default)                        */
+/* ============================================ */
+[data-theme="dark"] {
+  --bg-base: #0d1117;
+  --bg-surface: #111820;
+  --bg-elevated: #162030;
+  --bg-overlay: #1e2a3a;
+  --bg-inset: #0a0e14;
+
+  --border-subtle: #1e2a3a;
+  --border-default: #243040;
+  --border-strong: #2e3d50;
+  --border-focus: #5a9d8c;
+
+  --text-primary: #e8e4de;
+  --text-secondary: #b0b8c2;
+  --text-tertiary: #7a8590;
+  --text-muted: #5a6570;
+  --text-disabled: #3e4a56;
+
+  --accent: #5a9d8c;
+  --accent-hover: #6bb09e;
+  --accent-pressed: #4d8a7a;
+  --accent-subtle: rgba(90,157,140,0.08);
+  --accent-muted: rgba(90,157,140,0.15);
+
+  --success: #5ab478;
+  --success-subtle: rgba(90,180,120,0.10);
+  --success-text: #5ab478;
+  --warning: #e8b519;
+  --warning-subtle: rgba(232,181,25,0.10);
+  --warning-text: #e8b519;
+  --error: #c06050;
+  --error-subtle: rgba(192,96,80,0.10);
+  --error-text: #c06050;
+  --info: #4f7b9d;
+  --info-subtle: rgba(79,123,157,0.10);
+  --info-text: #4f7b9d;
+
+  --sidebar-bg: #0d1218;
+  --topbar-bg: rgba(13,17,23,0.85);
+  --topbar-border: #1e2a3a;
+
+  --code-bg: #0a0e14;
+}
+
+/* ============================================ */
+/*  LIGHT THEME                                 */
+/* ============================================ */
+[data-theme="light"] {
+  --bg-base: #f4f3f1;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-overlay: #f8f7f5;
+  --bg-inset: #eeedeb;
+
+  --border-subtle: #e8e6e3;
+  --border-default: #d8d6d3;
+  --border-strong: #c5c3c0;
+  --border-focus: #5a9d8c;
+
+  --text-primary: #111820;
+  --text-secondary: #3e4a56;
+  --text-tertiary: #5a6570;
+  --text-muted: #7a8590;
+  --text-disabled: #b0b8c2;
+
+  --accent: #4d8a7a;
+  --accent-hover: #3d7a6a;
+  --accent-pressed: #2d6a5a;
+  --accent-subtle: rgba(77,138,122,0.06);
+  --accent-muted: rgba(77,138,122,0.12);
+
+  --success: #2d8f4e;
+  --success-subtle: rgba(45,143,78,0.08);
+  --success-text: #1d7f3e;
+  --warning: #b8920a;
+  --warning-subtle: rgba(184,146,10,0.08);
+  --warning-text: #8a6d00;
+  --error: #b54a3a;
+  --error-subtle: rgba(181,74,58,0.08);
+  --error-text: #a53a2a;
+  --info: #3a6a8a;
+  --info-subtle: rgba(58,106,138,0.08);
+  --info-text: #2a5a7a;
+
+  --sidebar-bg: #ffffff;
+  --topbar-bg: rgba(255,255,255,0.85);
+  --topbar-border: #e8e6e3;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --shadow-glow: 0 0 0 2px rgba(77,138,122,0.15);
+
+  --code-bg: #f0efed;
+}
+
+/* ============================================ */
+/*  RESET & BASE                                */
+/* ============================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--duration-slow) var(--ease-default),
+              color var(--duration-slow) var(--ease-default);
+}
+
+/* ============================================ */
+/*  DS PAGE LAYOUT                              */
+/* ============================================ */
+.ds-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-6);
+}
+
+/* --- Page Header --- */
+.ds-header {
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-10);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.ds-header-text {}
+.ds-header h1 {
+  font-size: 34px;
+  font-weight: 200;
+  color: var(--text-primary);
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  margin-bottom: var(--space-2);
+}
+.ds-header .ds-version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-4);
+}
+.ds-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.theme-toggle-option {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+.theme-toggle-option.active {
+  background: var(--accent);
+  color: var(--bg-surface);
+}
+
+/* --- Section --- */
+.ds-section {
+  margin-bottom: var(--space-12);
+}
+.ds-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ds-section-title {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+.ds-section-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-disabled);
+}
+
+/* --- Subsection --- */
+.ds-subsection {
+  margin-bottom: var(--space-9);
+}
+.ds-subsection-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: var(--space-5);
+}
+
+/* ============================================ */
+/*  TOKEN: COLORS                               */
+/* ============================================ */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-4);
+}
+.color-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-default);
+}
+.color-card:hover {
+  border-color: var(--border-strong);
+}
+.color-swatch {
+  height: 72px;
+  position: relative;
+}
+.color-swatch::after {
+  content: attr(data-hex);
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.3px;
+}
+[data-theme="light"] .color-swatch::after {
+  color: rgba(0,0,0,0.35);
+}
+.color-info {
+  padding: 10px 12px;
+}
+.color-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+.color-token {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+  letter-spacing: 0.2px;
+}
+
+/* --- Color row (for small swatches inline) --- */
+.color-row {
+  display: flex;
+  gap: 2px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+.color-row-swatch {
+  flex: 1;
+  height: 48px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+.color-row-swatch span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.3px;
+}
+
+/* ============================================ */
+/*  TOKEN: TYPOGRAPHY                           */
+/* ============================================ */
+.type-scale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.type-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 200px;
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  gap: var(--space-6);
+}
+.type-row:last-child { border-bottom: none; }
+.type-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.type-label-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.type-label-token {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+}
+.type-example {
+  color: var(--text-primary);
+  min-width: 0;
+}
+.type-specs {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+  line-height: 1.8;
+  text-align: right;
+}
+
+/* ============================================ */
+/*  TOKEN: SPACING                              */
+/* ============================================ */
+.spacing-scale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.spacing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.spacing-bar {
+  height: 20px;
+  background: var(--accent-muted);
+  border-radius: 3px;
+  border-left: 2px solid var(--accent);
+  transition: width var(--duration-normal) var(--ease-default);
+}
+.spacing-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 60px;
+}
+.spacing-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-disabled);
+}
+
+/* ============================================ */
+/*  TOKEN: RADII                                */
+/* ============================================ */
+.radii-grid {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-end;
+}
+.radii-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+.radii-preview {
+  width: 64px;
+  height: 64px;
+  background: var(--accent-muted);
+  border: 2px solid var(--accent);
+}
+.radii-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.radii-value {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+}
+
+/* ============================================ */
+/*  TOKEN: SHADOWS                              */
+/* ============================================ */
+.shadow-grid {
+  display: flex;
+  gap: var(--space-7);
+}
+.shadow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+.shadow-preview {
+  width: 120px;
+  height: 80px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+}
+.shadow-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ============================================ */
+/*  COMPONENT: BUTTONS                          */
+/* ============================================ */
+.comp-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+.comp-row-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+  min-width: 70px;
+  letter-spacing: 0.3px;
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  padding: 9px 22px;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-default);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  line-height: 1;
+}
+.btn-sm {
+  font-size: 12px;
+  padding: 6px 14px;
+}
+.btn-lg {
+  font-size: 14px;
+  padding: 12px 28px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-surface);
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+.btn-secondary:hover { background: var(--bg-overlay); color: var(--text-primary); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+.btn-ghost:hover { color: var(--text-secondary); background: var(--accent-subtle); }
+.btn-danger {
+  background: var(--error-subtle);
+  border: 1px solid rgba(192,96,80,0.2);
+  color: var(--error);
+  border-radius: var(--radius-md);
+}
+.btn-danger:hover { background: rgba(192,96,80,0.18); }
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+.btn-icon:hover { color: var(--text-secondary); border-color: var(--border-strong); }
+
+/* ============================================ */
+/*  COMPONENT: BADGES                           */
+/* ============================================ */
+.badge {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.4;
+}
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.badge-success { background: var(--success-subtle); color: var(--success-text); }
+.badge-success .badge-dot { background: var(--success); }
+.badge-warning { background: var(--warning-subtle); color: var(--warning-text); }
+.badge-warning .badge-dot { background: var(--warning); }
+.badge-error { background: var(--error-subtle); color: var(--error-text); }
+.badge-error .badge-dot { background: var(--error); }
+.badge-info { background: var(--info-subtle); color: var(--info-text); }
+.badge-info .badge-dot { background: var(--info); }
+.badge-neutral { background: var(--bg-overlay); color: var(--text-muted); }
+.badge-neutral .badge-dot { background: var(--text-disabled); }
+.badge-accent { background: var(--accent-subtle); color: var(--accent); }
+.badge-accent .badge-dot { background: var(--accent); }
+
+/* ============================================ */
+/*  COMPONENT: TABS                             */
+/* ============================================ */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-5);
+}
+.tab {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 10px 18px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+.tab:hover { color: var(--text-secondary); }
+.tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+}
+
+/* ============================================ */
+/*  COMPONENT: CARDS                            */
+/* ============================================ */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: border-color var(--duration-fast) var(--ease-default);
+}
+.card:hover { border-color: var(--border-default); }
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-3);
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-disabled);
+  margin-top: 3px;
+}
+.card-body {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  line-height: 1.7;
+}
+
+/* ============================================ */
+/*  COMPONENT: FORMS                            */
+/* ============================================ */
+.form-group {
+  margin-bottom: var(--space-5);
+}
+.form-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+  display: block;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-glow);
+}
+.form-input::placeholder { color: var(--text-disabled); }
+.form-textarea { resize: vertical; min-height: 80px; }
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%235a6570' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+.form-hint {
+  font-size: 11px;
+  color: var(--text-disabled);
+  margin-top: 4px;
+}
+.form-error {
+  font-size: 11px;
+  color: var(--error);
+  margin-top: 4px;
+}
+.form-input.error { border-color: var(--error); }
+.form-input.error:focus { box-shadow: 0 0 0 2px rgba(192,96,80,0.15); }
+
+/* --- Checkbox / Radio --- */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  margin-bottom: var(--space-2);
+}
+.form-check input[type="checkbox"],
+.form-check input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.form-check-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* --- Toggle --- */
+.toggle-row { display: flex; align-items: center; gap: var(--space-3); }
+.toggle {
+  width: 40px; height: 22px;
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: 11px;
+  position: relative;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+.toggle.on { background: var(--accent-muted); border-color: var(--accent); }
+.toggle-knob {
+  width: 16px; height: 16px;
+  background: var(--text-disabled);
+  border-radius: 50%;
+  position: absolute; top: 2px; left: 2px;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+.toggle.on .toggle-knob { left: 20px; background: var(--accent); }
+.toggle-label {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* ============================================ */
+/*  COMPONENT: TABLE                            */
+/* ============================================ */
+.table-wrap {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+th {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--text-disabled);
+  text-transform: uppercase;
+  text-align: left;
+  padding: 11px 16px;
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border-subtle);
+}
+td {
+  font-family: var(--font-sans);
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg-elevated); }
+td.mono {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 13px;
+}
+
+/* ============================================ */
+/*  COMPONENT: AVATAR                           */
+/* ============================================ */
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--accent-muted);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.avatar-sm { width: 24px; height: 24px; font-size: 10px; }
+.avatar-lg { width: 40px; height: 40px; font-size: 14px; }
+
+/* ============================================ */
+/*  COMPONENT: BREADCRUMB                       */
+/* ============================================ */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+.breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb-sep { color: var(--text-disabled); }
+.breadcrumb-current { color: var(--text-secondary); font-weight: 500; }
+
+/* ============================================ */
+/*  COMPONENT: ALERT / TOAST                    */
+/* ============================================ */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid;
+  margin-bottom: var(--space-3);
+}
+.alert-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.alert-success { background: var(--success-subtle); border-color: rgba(90,180,120,0.2); color: var(--success-text); }
+.alert-warning { background: var(--warning-subtle); border-color: rgba(232,181,25,0.2); color: var(--warning-text); }
+.alert-error   { background: var(--error-subtle);   border-color: rgba(192,96,80,0.2);  color: var(--error-text); }
+.alert-info    { background: var(--info-subtle);    border-color: rgba(79,123,157,0.2);  color: var(--info-text); }
+
+/* ============================================ */
+/*  COMPONENT: SEARCH                           */
+/* ============================================ */
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 0 14px;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+.search-input:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-glow);
+}
+.search-input svg { color: var(--text-disabled); flex-shrink: 0; }
+.search-input input {
+  flex: 1;
+  border: none;
+  background: none;
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-primary);
+  padding: 10px 0;
+}
+.search-input input::placeholder { color: var(--text-disabled); }
+.search-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+  background: var(--bg-overlay);
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* ============================================ */
+/*  COMPONENT: STAT CARD                        */
+/* ============================================ */
+.stat-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+.stat-value {
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: var(--space-1);
+}
+.stat-change {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.stat-change.up { color: var(--success); }
+.stat-change.down { color: var(--error); }
+
+/* ============================================ */
+/*  COMPONENT: NAV SIDEBAR PREVIEW              */
+/* ============================================ */
+.nav-preview {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 480px;
+}
+.nav-sidebar {
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.nav-brand-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bg-surface);
+}
+.nav-brand-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-disabled);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 0 var(--space-3);
+  margin-bottom: var(--space-2);
+  margin-top: var(--space-5);
+}
+.nav-section-label:first-of-type { margin-top: 0; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px var(--space-3);
+  font-size: 13px;
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  margin-bottom: 1px;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+.nav-item:hover { color: var(--text-secondary); background: var(--accent-subtle); }
+.nav-item.active {
+  color: var(--text-primary);
+  background: var(--accent-subtle);
+}
+.nav-item-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+.nav-item.active .nav-item-icon { color: var(--accent); }
+.nav-item-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+  background: var(--bg-overlay);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+}
+.nav-footer {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+.nav-main {
+  background: var(--bg-base);
+  padding: var(--space-6);
+}
+.nav-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+.nav-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.nav-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.nav-page-title {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+/* --- Placeholder content --- */
+.placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.placeholder-block {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+}
+.placeholder-wide {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+}
+
+/* ============================================ */
+/*  UTILITY HELPERS                             */
+/* ============================================ */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-5 { gap: var(--space-5); }
+.items-center { align-items: center; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+
+/* ============================================ */
+/*  COMPONENT: DIVIDER                          */
+/* ============================================ */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: var(--space-8) 0;
+}
+
+</style>
+</head>
+<body>
+
+<div class="ds-page">
+
+  <!-- ======================== -->
+  <!--  HEADER                  -->
+  <!-- ======================== -->
+  <header class="ds-header">
+    <div class="ds-header-text">
+      <h1>Hedgehox Design System</h1>
+      <div class="ds-version">v0.1.0 &mdash; Studio</div>
+      <p>The unified design language for the Hedgehox ecosystem. Navy base. Teal accent. Inter throughout. Built for pharma tools that feel like one product.</p>
+    </div>
+    <div class="theme-toggle" id="themeToggle">
+      <button class="theme-toggle-option active" data-theme="dark">Dark</button>
+      <button class="theme-toggle-option" data-theme="light">Light</button>
+    </div>
+  </header>
+
+
+  <!-- ======================== -->
+  <!--  COLORS                  -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Color Tokens</h2>
+      <span class="ds-section-count">5 categories &middot; 26 tokens</span>
+    </div>
+
+    <!-- Backgrounds -->
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Backgrounds</h3>
+      <div class="color-row">
+        <div class="color-row-swatch" style="background: var(--bg-inset)"><span>inset</span></div>
+        <div class="color-row-swatch" style="background: var(--bg-base)"><span>base</span></div>
+        <div class="color-row-swatch" style="background: var(--bg-surface)"><span>surface</span></div>
+        <div class="color-row-swatch" style="background: var(--bg-elevated)"><span>elevated</span></div>
+        <div class="color-row-swatch" style="background: var(--bg-overlay)"><span>overlay</span></div>
+      </div>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--bg-base)" data-hex="#0d1117"></div>
+          <div class="color-info"><div class="color-name">Base</div><div class="color-token">--bg-base</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--bg-surface)" data-hex="#111820"></div>
+          <div class="color-info"><div class="color-name">Surface</div><div class="color-token">--bg-surface</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--bg-elevated)" data-hex="#162030"></div>
+          <div class="color-info"><div class="color-name">Elevated</div><div class="color-token">--bg-elevated</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--bg-overlay)" data-hex="#1e2a3a"></div>
+          <div class="color-info"><div class="color-name">Overlay</div><div class="color-token">--bg-overlay</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--bg-inset)" data-hex="#0a0e14"></div>
+          <div class="color-info"><div class="color-name">Inset</div><div class="color-token">--bg-inset</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Borders -->
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Borders</h3>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--border-subtle)" data-hex="#1e2a3a"></div>
+          <div class="color-info"><div class="color-name">Subtle</div><div class="color-token">--border-subtle</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--border-default)" data-hex="#243040"></div>
+          <div class="color-info"><div class="color-name">Default</div><div class="color-token">--border-default</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--border-strong)" data-hex="#2e3d50"></div>
+          <div class="color-info"><div class="color-name">Strong</div><div class="color-token">--border-strong</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--border-focus)" data-hex="#5a9d8c"></div>
+          <div class="color-info"><div class="color-name">Focus</div><div class="color-token">--border-focus</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Text</h3>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--text-primary)" data-hex="#e8e4de"></div>
+          <div class="color-info"><div class="color-name">Primary</div><div class="color-token">--text-primary</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--text-secondary)" data-hex="#b0b8c2"></div>
+          <div class="color-info"><div class="color-name">Secondary</div><div class="color-token">--text-secondary</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--text-tertiary)" data-hex="#7a8590"></div>
+          <div class="color-info"><div class="color-name">Tertiary</div><div class="color-token">--text-tertiary</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--text-muted)" data-hex="#5a6570"></div>
+          <div class="color-info"><div class="color-name">Muted</div><div class="color-token">--text-muted</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--text-disabled)" data-hex="#3e4a56"></div>
+          <div class="color-info"><div class="color-name">Disabled</div><div class="color-token">--text-disabled</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accent -->
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Accent</h3>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--accent)" data-hex="#5a9d8c"></div>
+          <div class="color-info"><div class="color-name">Accent</div><div class="color-token">--accent</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--accent-hover)" data-hex="#6bb09e"></div>
+          <div class="color-info"><div class="color-name">Hover</div><div class="color-token">--accent-hover</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--accent-pressed)" data-hex="#4d8a7a"></div>
+          <div class="color-info"><div class="color-name">Pressed</div><div class="color-token">--accent-pressed</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--accent-muted)" data-hex="rgba(90,157,140,0.15)"></div>
+          <div class="color-info"><div class="color-name">Muted</div><div class="color-token">--accent-muted</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--accent-subtle)" data-hex="rgba(90,157,140,0.08)"></div>
+          <div class="color-info"><div class="color-name">Subtle</div><div class="color-token">--accent-subtle</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Semantic -->
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Semantic / Status</h3>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--success)" data-hex="#5ab478"></div>
+          <div class="color-info"><div class="color-name">Success</div><div class="color-token">--success</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--success-subtle)" data-hex="rgba(90,180,120,0.1)"></div>
+          <div class="color-info"><div class="color-name">Success Subtle</div><div class="color-token">--success-subtle</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--warning)" data-hex="#e8b519"></div>
+          <div class="color-info"><div class="color-name">Warning</div><div class="color-token">--warning</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--warning-subtle)" data-hex="rgba(232,181,25,0.1)"></div>
+          <div class="color-info"><div class="color-name">Warning Subtle</div><div class="color-token">--warning-subtle</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--error)" data-hex="#c06050"></div>
+          <div class="color-info"><div class="color-name">Error</div><div class="color-token">--error</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--error-subtle)" data-hex="rgba(192,96,80,0.1)"></div>
+          <div class="color-info"><div class="color-name">Error Subtle</div><div class="color-token">--error-subtle</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--info)" data-hex="#4f7b9d"></div>
+          <div class="color-info"><div class="color-name">Info</div><div class="color-token">--info</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: var(--info-subtle)" data-hex="rgba(79,123,157,0.1)"></div>
+          <div class="color-info"><div class="color-name">Info Subtle</div><div class="color-token">--info-subtle</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  TYPOGRAPHY              -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Typography</h2>
+      <span class="ds-section-count">Inter + JetBrains Mono &middot; 9 levels</span>
+    </div>
+
+    <div class="type-scale">
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">Display</div>
+          <div class="type-label-token">--type-display</div>
+        </div>
+        <div class="type-example" style="font-size:34px; font-weight:200; letter-spacing:-0.8px; line-height:1.15;">Claims Analysis</div>
+        <div class="type-specs">Inter 200<br>34px / 40px<br>ls: -0.8px</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">H1</div>
+          <div class="type-label-token">--type-h1</div>
+        </div>
+        <div class="type-example" style="font-size:28px; font-weight:300; letter-spacing:-0.5px; line-height:1.28;">Document Review Queue</div>
+        <div class="type-specs">Inter 300<br>28px / 36px<br>ls: -0.5px</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">H2</div>
+          <div class="type-label-token">--type-h2</div>
+        </div>
+        <div class="type-example" style="font-size:20px; font-weight:400; letter-spacing:-0.3px; line-height:1.4;">Active Claims Summary</div>
+        <div class="type-specs">Inter 400<br>20px / 28px<br>ls: -0.3px</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">H3</div>
+          <div class="type-label-token">--type-h3</div>
+        </div>
+        <div class="type-example" style="font-size:16px; font-weight:500; letter-spacing:-0.1px; line-height:1.375;">Reference Knowledge Base</div>
+        <div class="type-specs">Inter 500<br>16px / 22px<br>ls: -0.1px</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">Body 1</div>
+          <div class="type-label-token">--type-body1</div>
+        </div>
+        <div class="type-example" style="font-size:16px; font-weight:400; line-height:1.5;">Automated claim detection matched 143 of 156 total claims against the reference knowledge base with high confidence.</div>
+        <div class="type-specs">Inter 400<br>16px / 22px<br>ls: 0</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">Body 2</div>
+          <div class="type-label-token">--type-body2</div>
+        </div>
+        <div class="type-example" style="font-size:14px; font-weight:400; line-height:1.43;">Each claim is evaluated against approved references to determine accuracy and confidence scoring before submission.</div>
+        <div class="type-specs">Inter 400<br>14px / 18px<br>ls: 0</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">Body 3</div>
+          <div class="type-label-token">--type-body3</div>
+        </div>
+        <div class="type-example" style="font-size:12px; font-weight:400; letter-spacing:0.1px; line-height:1.33;">Last updated 3 minutes ago &middot; Model: Gemini 3 Pro &middot; Region: US-East</div>
+        <div class="type-specs">Inter 400<br>12px / 16px<br>ls: 0.1px</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">Body 4</div>
+          <div class="type-label-token">--type-body4</div>
+        </div>
+        <div class="type-example" style="font-size:10px; font-weight:500; letter-spacing:0.2px; line-height:1.4; text-transform:uppercase;">Overline &middot; Label &middot; Badge Text</div>
+        <div class="type-specs">Inter 500<br>10px / 14px<br>ls: 0.2px</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">
+          <div class="type-label-name">Data / Mono</div>
+          <div class="type-label-token">--type-data</div>
+        </div>
+        <div class="type-example" style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:500; letter-spacing:0.5px; color:var(--accent);">confidence: 0.917 | matched: 143/156</div>
+        <div class="type-specs">JetBrains 500<br>14px / 18px<br>ls: 0.5px</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  SPACING                 -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Spacing</h2>
+      <span class="ds-section-count">4px base unit &middot; 12 steps</span>
+    </div>
+
+    <div class="spacing-scale">
+      <div class="spacing-row"><span class="spacing-label">space-1</span><div class="spacing-bar" style="width:4px"></div><span class="spacing-value">4px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-2</span><div class="spacing-bar" style="width:8px"></div><span class="spacing-value">8px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-3</span><div class="spacing-bar" style="width:12px"></div><span class="spacing-value">12px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-4</span><div class="spacing-bar" style="width:16px"></div><span class="spacing-value">16px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-5</span><div class="spacing-bar" style="width:20px"></div><span class="spacing-value">20px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-6</span><div class="spacing-bar" style="width:24px"></div><span class="spacing-value">24px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-7</span><div class="spacing-bar" style="width:32px"></div><span class="spacing-value">32px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-8</span><div class="spacing-bar" style="width:40px"></div><span class="spacing-value">40px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-9</span><div class="spacing-bar" style="width:48px"></div><span class="spacing-value">48px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-10</span><div class="spacing-bar" style="width:64px"></div><span class="spacing-value">64px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-11</span><div class="spacing-bar" style="width:80px"></div><span class="spacing-value">80px</span></div>
+      <div class="spacing-row"><span class="spacing-label">space-12</span><div class="spacing-bar" style="width:96px"></div><span class="spacing-value">96px</span></div>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  RADII & SHADOWS         -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Radii &amp; Shadows</h2>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Border Radius</h3>
+      <div class="radii-grid">
+        <div class="radii-item">
+          <div class="radii-preview" style="border-radius: var(--radius-sm)"></div>
+          <span class="radii-label">sm</span>
+          <span class="radii-value">4px</span>
+        </div>
+        <div class="radii-item">
+          <div class="radii-preview" style="border-radius: var(--radius-md)"></div>
+          <span class="radii-label">md</span>
+          <span class="radii-value">6px</span>
+        </div>
+        <div class="radii-item">
+          <div class="radii-preview" style="border-radius: var(--radius-lg)"></div>
+          <span class="radii-label">lg</span>
+          <span class="radii-value">8px</span>
+        </div>
+        <div class="radii-item">
+          <div class="radii-preview" style="border-radius: var(--radius-xl)"></div>
+          <span class="radii-label">xl</span>
+          <span class="radii-value">12px</span>
+        </div>
+        <div class="radii-item">
+          <div class="radii-preview" style="border-radius: var(--radius-pill)"></div>
+          <span class="radii-label">pill</span>
+          <span class="radii-value">100px</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Elevation / Shadows</h3>
+      <div class="shadow-grid">
+        <div class="shadow-item">
+          <div class="shadow-preview" style="box-shadow: var(--shadow-sm)"></div>
+          <span class="shadow-label">shadow-sm</span>
+        </div>
+        <div class="shadow-item">
+          <div class="shadow-preview" style="box-shadow: var(--shadow-md)"></div>
+          <span class="shadow-label">shadow-md</span>
+        </div>
+        <div class="shadow-item">
+          <div class="shadow-preview" style="box-shadow: var(--shadow-lg)"></div>
+          <span class="shadow-label">shadow-lg</span>
+        </div>
+        <div class="shadow-item">
+          <div class="shadow-preview" style="box-shadow: var(--shadow-glow)"></div>
+          <span class="shadow-label">shadow-glow</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: BUTTONS     -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Buttons</h2>
+      <span class="ds-section-count">4 variants &middot; 3 sizes</span>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Variants</h3>
+      <div class="comp-row">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn-icon">+</button>
+      </div>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Sizes</h3>
+      <div class="comp-row">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">With Icon</h3>
+      <div class="comp-row">
+        <button class="btn btn-primary"><span>+</span> New Project</button>
+        <button class="btn btn-secondary"><span>&#8599;</span> Export</button>
+        <button class="btn btn-ghost"><span>&#8634;</span> Refresh</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: BADGES      -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Badges</h2>
+      <span class="ds-section-count">6 variants</span>
+    </div>
+
+    <div class="comp-row">
+      <span class="badge badge-success"><span class="badge-dot"></span>Approved</span>
+      <span class="badge badge-warning"><span class="badge-dot"></span>Pending</span>
+      <span class="badge badge-error"><span class="badge-dot"></span>Rejected</span>
+      <span class="badge badge-info"><span class="badge-dot"></span>In Review</span>
+      <span class="badge badge-neutral"><span class="badge-dot"></span>Draft</span>
+      <span class="badge badge-accent"><span class="badge-dot"></span>Active</span>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: TABS        -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Tabs</h2>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active">Overview</button>
+      <button class="tab">Claims</button>
+      <button class="tab">References</button>
+      <button class="tab">Settings</button>
+      <button class="tab">Permissions</button>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: FORMS       -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Form Controls</h2>
+      <span class="ds-section-count">inputs &middot; selects &middot; toggles &middot; checks</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: var(--space-5);">
+      <div class="form-group">
+        <label class="form-label">Brand Name</label>
+        <input class="form-input" type="text" value="Annexon">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Product Code</label>
+        <input class="form-input" type="text" placeholder="e.g. ANX-2840">
+        <div class="form-hint">Unique identifier across all brands</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: var(--space-5);">
+      <div class="form-group">
+        <label class="form-label">Document Type</label>
+        <select class="form-select"><option>Speaker Notes</option></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">AI Model</label>
+        <select class="form-select"><option>Gemini 3 Pro</option></select>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: var(--space-5);">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" placeholder="Add additional context for the review..."></textarea>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: var(--space-5);">
+      <div class="form-group">
+        <label class="form-label">Error State</label>
+        <input class="form-input error" type="text" value="Invalid entry">
+        <div class="form-error">This field is required</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Disabled</label>
+        <input class="form-input" type="text" value="Read only" disabled style="opacity:0.5;cursor:not-allowed;">
+      </div>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Toggles &amp; Checks</h3>
+      <div class="flex gap-5" style="flex-wrap:wrap;">
+        <div class="toggle-row">
+          <div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+          <span class="toggle-label">Auto-match references</span>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+          <span class="toggle-label">Email notifications</span>
+        </div>
+      </div>
+      <div style="margin-top: var(--space-4);">
+        <label class="form-check"><input type="checkbox" checked><span class="form-check-label">Include confidence scores</span></label>
+        <label class="form-check"><input type="checkbox"><span class="form-check-label">Auto-submit approved claims</span></label>
+        <label class="form-check"><input type="radio" name="r1" checked><span class="form-check-label">Manual review</span></label>
+        <label class="form-check"><input type="radio" name="r1"><span class="form-check-label">Automatic approval</span></label>
+      </div>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Search</h3>
+      <div class="search-input" style="max-width: 400px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search claims, documents...">
+        <span class="search-kbd">&#8984;F</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: CARDS       -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Cards</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Slide 14 &mdash; Key Efficacy Data</div>
+            <div class="card-meta">3 claims detected &middot; 2 matched</div>
+          </div>
+          <span class="badge badge-warning"><span class="badge-dot"></span>Review</span>
+        </div>
+        <div class="card-body">One unmatched claim requires manual verification against the approved reference database. Confidence threshold below 85%.</div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Slide 22 &mdash; Safety Profile</div>
+            <div class="card-meta">5 claims detected &middot; 5 matched</div>
+          </div>
+          <span class="badge badge-success"><span class="badge-dot"></span>Approved</span>
+        </div>
+        <div class="card-body">All claims matched with high confidence. No manual review required. Ready for final submission.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: STAT CARDS  -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Stat Cards</h2>
+      <span class="ds-section-count">Dashboard metrics</span>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-label">Claims Detected</div>
+        <div class="stat-value">156</div>
+        <span class="stat-change up">&#9650; 12% vs last batch</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Match Rate</div>
+        <div class="stat-value">91.7%</div>
+        <span class="stat-change up">&#9650; 3.2%</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Review</div>
+        <div class="stat-value">13</div>
+        <span class="stat-change down">&#9660; 5 from yesterday</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg Confidence</div>
+        <div class="stat-value" style="font-family:var(--font-mono);font-size:24px;">0.893</div>
+        <span class="stat-change up">&#9650; 0.04</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: ALERTS      -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Alerts</h2>
+    </div>
+
+    <div class="alert alert-success"><span class="alert-icon">&#10003;</span>All claims have been matched successfully. Document ready for submission.</div>
+    <div class="alert alert-warning"><span class="alert-icon">&#9888;</span>3 claims have confidence scores below threshold. Manual review recommended.</div>
+    <div class="alert alert-error"><span class="alert-icon">&#10007;</span>Reference database connection failed. Please check your network settings.</div>
+    <div class="alert alert-info"><span class="alert-icon">&#8505;</span>A newer version of the reference database is available. Update to improve accuracy.</div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: TABLE       -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Data Table</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>Confidence</th>
+            <th>Source</th>
+            <th>Reviewer</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Incidence &lt;7,000 cases/yr in US</td>
+            <td class="mono">95%</td>
+            <td>Ref #12</td>
+            <td><div class="flex items-center gap-2"><div class="avatar avatar-sm">JR</div><span>J. Rott</span></div></td>
+            <td><span class="badge badge-success"><span class="badge-dot"></span>Matched</span></td>
+          </tr>
+          <tr>
+            <td>Worldwide &gt;150,000 cases/yr</td>
+            <td class="mono">86%</td>
+            <td>Ref #8</td>
+            <td><div class="flex items-center gap-2"><div class="avatar avatar-sm">MK</div><span>M. Kim</span></div></td>
+            <td><span class="badge badge-warning"><span class="badge-dot"></span>Review</span></td>
+          </tr>
+          <tr>
+            <td>30% reduction in symptoms at 12 weeks</td>
+            <td class="mono">72%</td>
+            <td>&mdash;</td>
+            <td><div class="flex items-center gap-2"><div class="avatar avatar-sm">WM</div><span>W. Mostafa</span></div></td>
+            <td><span class="badge badge-error"><span class="badge-dot"></span>Unmatched</span></td>
+          </tr>
+          <tr>
+            <td>FDA Breakthrough Therapy designation</td>
+            <td class="mono">99%</td>
+            <td>Ref #3</td>
+            <td><div class="flex items-center gap-2"><div class="avatar avatar-sm">AL</div><span>A. Lee</span></div></td>
+            <td><span class="badge badge-success"><span class="badge-dot"></span>Matched</span></td>
+          </tr>
+          <tr>
+            <td>Well-tolerated safety profile</td>
+            <td class="mono">91%</td>
+            <td>Ref #15</td>
+            <td><div class="flex items-center gap-2"><div class="avatar avatar-sm">JR</div><span>J. Rott</span></div></td>
+            <td><span class="badge badge-success"><span class="badge-dot"></span>Matched</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ======================== -->
+  <!--  COMPONENTS: BREADCRUMB  -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">Breadcrumbs &amp; Avatars</h2>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Breadcrumb</h3>
+      <nav class="breadcrumb">
+        <a href="#">Hedgehox</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="#">Claims Detector</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="#">Annexon</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Slide 14</span>
+      </nav>
+    </div>
+
+    <div class="ds-subsection">
+      <h3 class="ds-subsection-title">Avatars</h3>
+      <div class="comp-row">
+        <div class="avatar avatar-sm">W</div>
+        <div class="avatar">WM</div>
+        <div class="avatar avatar-lg">WM</div>
+      </div>
+    </div>
+  </section>
+
+
+  <hr class="divider">
+
+
+  <!-- ======================== -->
+  <!--  APP SHELL PREVIEW       -->
+  <!-- ======================== -->
+  <section class="ds-section">
+    <div class="ds-section-header">
+      <h2 class="ds-section-title">App Shell</h2>
+      <span class="ds-section-count">Sidebar + Top Bar + Content</span>
+    </div>
+
+    <div class="nav-preview">
+      <!-- Sidebar -->
+      <nav class="nav-sidebar">
+        <div class="nav-brand">
+          <div class="nav-brand-icon">H</div>
+          <div class="nav-brand-name">Hedgehox</div>
+        </div>
+
+        <div class="nav-section-label">Applications</div>
+        <div class="nav-item"><span class="nav-item-icon">&#9678;</span>Echo<span class="nav-item-badge">3</span></div>
+        <div class="nav-item active"><span class="nav-item-icon">&#9672;</span>Claims Detector</div>
+        <div class="nav-item"><span class="nav-item-icon">&#9670;</span>Kalabria</div>
+        <div class="nav-item"><span class="nav-item-icon">&#9674;</span>Route Validator</div>
+        <div class="nav-item"><span class="nav-item-icon">&#9733;</span>Spike's Corner</div>
+
+        <div class="nav-section-label">Admin</div>
+        <div class="nav-item"><span class="nav-item-icon">&#9881;</span>Settings</div>
+        <div class="nav-item"><span class="nav-item-icon">&#9823;</span>Users &amp; Roles</div>
+
+        <div class="nav-footer">
+          <div class="nav-item">
+            <div class="avatar avatar-sm">WM</div>
+            <span>Wally Mostafa</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main content -->
+      <div class="nav-main">
+        <div class="nav-topbar">
+          <div class="nav-topbar-left">
+            <nav class="breadcrumb" style="margin-bottom:0;">
+              <a href="#">Claims Detector</a>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-current">Dashboard</span>
+            </nav>
+          </div>
+          <div class="nav-topbar-right">
+            <div class="search-input" style="width:240px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" placeholder="Search...">
+              <span class="search-kbd">&#8984;K</span>
+            </div>
+            <button class="btn-icon">&#128276;</button>
+            <div class="avatar avatar-sm">WM</div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active">Dashboard</button>
+          <button class="tab">Projects</button>
+          <button class="tab">Reports</button>
+          <button class="tab">History</button>
+        </div>
+
+        <div class="placeholder-grid">
+          <div class="stat-card">
+            <div class="stat-label">Claims Today</div>
+            <div class="stat-value">42</div>
+            <span class="stat-change up">&#9650; 8%</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Match Rate</div>
+            <div class="stat-value">91.7%</div>
+            <span class="stat-change up">&#9650; 3.2%</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value">7</div>
+            <span class="stat-change down">&#9660; 2</span>
+          </div>
+        </div>
+
+        <div class="placeholder-wide">Chart / Activity Feed Area</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================ -->
+<!--  THEME TOGGLE SCRIPT                        -->
+<!-- ============================================ -->
+<script>
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', (e) => {
+    if (e.target.classList.contains('theme-toggle-option')) {
+      const theme = e.target.dataset.theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      toggle.querySelectorAll('.theme-toggle-option').forEach(btn => btn.classList.remove('active'));
+      e.target.classList.add('active');
+    }
+  });
+
+  // Toggle switches
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => t.classList.toggle('on'));
+  });
+</script>
+
+</body>
+</html>
